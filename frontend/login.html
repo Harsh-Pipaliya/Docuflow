@@ -1,10 +1,51 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-type="software" data-radius="soft" data-ground="sky" data-buttons="pill" data-motion>
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Sign in · DocuFlow</title>
-  <link rel="stylesheet" href="/css/styles.css"><script type="module" src="/js/app.js"></script>
+  <meta name="description" content="Sign in to the DocuFlow PDF processing workspace.">
+  <meta name="site-kind" content="software">
+  <meta name="page-type" content="software">
+  <meta name="theme-color" content="#f7f9f8">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/system.css">
+  <link rel="stylesheet" href="/assets/motion/motion.css">
+  <link rel="stylesheet" href="/css/docuflow.css">
+  <script src="/js/boot.js"></script>
 </head>
 <body data-page="login">
-<main class="login-layout"><aside class="login-intro"><div class="brand"><span class="brand-mark" aria-hidden="true"></span>DocuFlow</div><div><h2>Document<br>workspace</h2><ol class="login-flow"><li>Upload a PDF</li><li>Follow its processing history</li><li>Review the result</li></ol></div><span class="hosting"><i></i>Processor hosting <b>Simulated</b></span></aside><section class="login-content"><h1>Sign in</h1><p id="message" role="status"></p><form class="login-form"><label>Username<input name="username" value="demo" autocomplete="username" required></label><label>Password<input type="password" name="password" autocomplete="current-password" required></label><button class="primary">Sign in</button></form></section></main>
-</body></html>
+  <main class="login-shell">
+    <aside class="login-aside">
+      <a class="nav__logo" href="/login.html"><span class="mark" data-mark="ring" aria-hidden="true"></span>DocuFlow</a>
+      <div>
+        <h2>Document workspace</h2>
+        <p class="muted">Local PDF upload, Eventarc delivery and Firestore metadata history.</p>
+        <ol class="login-flow">
+          <li>Upload a PDF up to 10 MB</li>
+          <li>Follow its processing history</li>
+          <li>Review extracted metadata or failure details</li>
+        </ol>
+      </div>
+      <span class="hosting-pill"><i></i>Processor hosting <b>Simulated</b></span>
+    </aside>
+
+    <section class="login-main">
+      <div class="login-card">
+        <h1>Sign in</h1>
+        <p class="muted">Enter your workspace credentials to continue.</p>
+        <p id="message" role="status"></p>
+        <form class="login-form">
+          <label>Username<input name="username" value="demo" autocomplete="username" required></label>
+          <label>Password<input type="password" name="password" autocomplete="current-password" required></label>
+          <button class="btn btn--primary" type="submit">Sign in</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="/assets/system.js"></script>
+  <script type="module" src="/assets/motion/motion.js"></script>
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

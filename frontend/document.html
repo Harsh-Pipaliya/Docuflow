@@ -1,17 +1,76 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-type="software" data-radius="soft" data-ground="sky" data-buttons="pill" data-motion>
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Document details · DocuFlow</title>
-  <link rel="stylesheet" href="/css/styles.css"><script type="module" src="/js/app.js"></script>
+  <meta name="description" content="Inspect processing history and PDF metadata for a single document in DocuFlow.">
+  <meta name="site-kind" content="software">
+  <meta name="page-type" content="software">
+  <meta name="theme-color" content="#f7f9f8">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/system.css">
+  <link rel="stylesheet" href="/assets/motion/motion.css">
+  <link rel="stylesheet" href="/css/docuflow.css">
+  <script src="/js/boot.js"></script>
 </head>
 <body data-page="document">
-<a class="skip" href="#main">Skip to content</a>
-<aside class="sidebar"><div class="brand"><span class="brand-mark" aria-hidden="true"></span>DocuFlow</div><nav aria-label="Main navigation"><a href="/index.html"><span class="nav-icon" aria-hidden="true">▦</span>Dashboard</a>
-<a href="/upload.html"><span class="nav-icon" aria-hidden="true">↑</span>Upload</a>
-<a href="/documents.html" aria-current="page"><span class="nav-icon" aria-hidden="true">▤</span>Documents</a>
-<a href="/integrations.html"><span class="nav-icon" aria-hidden="true">⌘</span>Integrations</a></nav><div class="account"><span class="avatar" aria-hidden="true">D</span><div>Demo account<button id="logout">Sign out</button></div></div></aside>
-<div class="workspace"><header><span>Workspace <span class="slash">/</span> <b>Document details</b></span><span class="hosting"><i></i>Processor hosting <b>Simulated</b></span></header>
-<main id="main"><div class="page-head"><h1>Document details</h1></div><p id="message" role="status"></p>
-<section class="panel doc-summary"><div><h2 id="name">Loading document…</h2><div id="current"></div></div><div class="actions"><button id="download">Download</button><button id="reprocess" hidden>Reprocess</button><button id="delete">Delete</button></div></section><div class="detail-grid"><section class="panel"><div class="panel-head"><h2>Processing history</h2></div><ol id="history"></ol></section><section class="panel"><div class="panel-head"><h2>File information</h2></div><dl id="details"></dl></section></div></main></div>
-</body></html>
+  <header class="nav nav--centre">
+    <div class="wrap nav__bar">
+      <a class="skip-link" href="#main">Skip to content</a>
+      <a class="nav__logo" href="/index.html"><span class="mark" data-mark="ring" aria-hidden="true"></span>DocuFlow</a>
+      <nav class="nav__links" aria-label="Main">
+        <div class="nav__item"><a class="nav__link" href="/index.html">Dashboard</a></div>
+        <div class="nav__item"><a class="nav__link" href="/upload.html">Upload</a></div>
+        <div class="nav__item"><a class="nav__link" href="/documents.html" aria-current="page">Documents</a></div>
+        <div class="nav__item"><a class="nav__link" href="/integrations.html">Integrations</a></div>
+      </nav>
+      <div class="nav__actions">
+        <button id="logout" class="nav__link nav-signout" type="button">Sign out</button>
+        <a class="btn btn--primary" href="/upload.html">Upload PDFs</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="subpage">
+    <div class="wrap">
+      <div class="subpage-head">
+        <div>
+          <h1>Document details</h1>
+          <p>Processing stages, generation metadata and downloadable source PDF.</p>
+        </div>
+        <span class="hosting-pill"><i></i>Processor hosting <b>Simulated</b></span>
+      </div>
+
+      <p id="message" role="status"></p>
+
+      <section class="doc-summary">
+        <div>
+          <h2 id="name">Loading document…</h2>
+          <div id="current"></div>
+        </div>
+        <div class="actions">
+          <button id="download" class="btn btn--secondary" type="button">Download</button>
+          <button id="reprocess" class="btn btn--primary" type="button" hidden>Reprocess</button>
+          <button id="delete" class="btn btn--secondary" type="button">Delete</button>
+        </div>
+      </section>
+
+      <div class="detail-grid">
+        <section class="doc-panel">
+          <div class="doc-panel__head"><h2>Processing history</h2></div>
+          <ol id="history"></ol>
+        </section>
+        <section class="doc-panel">
+          <div class="doc-panel__head"><h2>File information</h2></div>
+          <dl id="details"></dl>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="/assets/system.js"></script>
+  <script type="module" src="/assets/motion/motion.js"></script>
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

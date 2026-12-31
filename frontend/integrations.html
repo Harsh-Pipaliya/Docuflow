@@ -1,17 +1,54 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-type="software" data-radius="soft" data-ground="sky" data-buttons="pill" data-motion>
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Integrations · DocuFlow</title>
-  <link rel="stylesheet" href="/css/styles.css"><script type="module" src="/js/app.js"></script>
+  <meta name="description" content="Verification status and evidence links for DocuFlow local cloud services.">
+  <meta name="site-kind" content="software">
+  <meta name="page-type" content="software">
+  <meta name="theme-color" content="#f7f9f8">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/system.css">
+  <link rel="stylesheet" href="/assets/motion/motion.css">
+  <link rel="stylesheet" href="/css/docuflow.css">
+  <script src="/js/boot.js"></script>
 </head>
 <body data-page="integrations">
-<a class="skip" href="#main">Skip to content</a>
-<aside class="sidebar"><div class="brand"><span class="brand-mark" aria-hidden="true"></span>DocuFlow</div><nav aria-label="Main navigation"><a href="/index.html"><span class="nav-icon" aria-hidden="true">▦</span>Dashboard</a>
-<a href="/upload.html"><span class="nav-icon" aria-hidden="true">↑</span>Upload</a>
-<a href="/documents.html"><span class="nav-icon" aria-hidden="true">▤</span>Documents</a>
-<a href="/integrations.html" aria-current="page"><span class="nav-icon" aria-hidden="true">⌘</span>Integrations</a></nav><div class="account"><span class="avatar" aria-hidden="true">D</span><div>Demo account<button id="logout">Sign out</button></div></div></aside>
-<div class="workspace"><header><span>Workspace <span class="slash">/</span> <b>Integrations</b></span><span class="hosting"><i></i>Processor hosting <b>Simulated</b></span></header>
-<main id="main"><div class="page-head"><h1>Integration status</h1></div><p id="message" role="status"></p>
-<div id="services" class="services" aria-busy="true"></div></main></div>
-</body></html>
+  <header class="nav nav--centre">
+    <div class="wrap nav__bar">
+      <a class="skip-link" href="#main">Skip to content</a>
+      <a class="nav__logo" href="/index.html"><span class="mark" data-mark="ring" aria-hidden="true"></span>DocuFlow</a>
+      <nav class="nav__links" aria-label="Main">
+        <div class="nav__item"><a class="nav__link" href="/index.html">Dashboard</a></div>
+        <div class="nav__item"><a class="nav__link" href="/upload.html">Upload</a></div>
+        <div class="nav__item"><a class="nav__link" href="/documents.html">Documents</a></div>
+        <div class="nav__item"><a class="nav__link" href="/integrations.html" aria-current="page">Integrations</a></div>
+      </nav>
+      <div class="nav__actions">
+        <button id="logout" class="nav__link nav-signout" type="button">Sign out</button>
+        <a class="btn btn--primary" href="/upload.html">Upload PDFs</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="subpage">
+    <div class="wrap">
+      <div class="subpage-head">
+        <div>
+          <h1>Integration status</h1>
+          <p>Local Floci emulator status and downloadable verification evidence per service.</p>
+        </div>
+        <span class="hosting-pill"><i></i>Processor hosting <b>Simulated</b></span>
+      </div>
+
+      <p id="message" role="status"></p>
+      <div id="services" class="services" aria-busy="true"></div>
+    </div>
+  </main>
+
+  <script type="module" src="/assets/system.js"></script>
+  <script type="module" src="/assets/motion/motion.js"></script>
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

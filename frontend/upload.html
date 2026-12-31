@@ -1,17 +1,62 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-type="software" data-radius="soft" data-ground="sky" data-buttons="pill" data-motion>
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Upload PDFs · DocuFlow</title>
-  <link rel="stylesheet" href="/css/styles.css"><script type="module" src="/js/app.js"></script>
+  <meta name="description" content="Upload synthetic PDFs into the DocuFlow private storage bucket.">
+  <meta name="site-kind" content="software">
+  <meta name="page-type" content="software">
+  <meta name="theme-color" content="#f7f9f8">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/system.css">
+  <link rel="stylesheet" href="/assets/motion/motion.css">
+  <link rel="stylesheet" href="/css/docuflow.css">
+  <script src="/js/boot.js"></script>
 </head>
 <body data-page="upload">
-<a class="skip" href="#main">Skip to content</a>
-<aside class="sidebar"><div class="brand"><span class="brand-mark" aria-hidden="true"></span>DocuFlow</div><nav aria-label="Main navigation"><a href="/index.html"><span class="nav-icon" aria-hidden="true">▦</span>Dashboard</a>
-<a href="/upload.html" aria-current="page"><span class="nav-icon" aria-hidden="true">↑</span>Upload</a>
-<a href="/documents.html"><span class="nav-icon" aria-hidden="true">▤</span>Documents</a>
-<a href="/integrations.html"><span class="nav-icon" aria-hidden="true">⌘</span>Integrations</a></nav><div class="account"><span class="avatar" aria-hidden="true">D</span><div>Demo account<button id="logout">Sign out</button></div></div></aside>
-<div class="workspace"><header><span>Workspace <span class="slash">/</span> <b>Upload PDFs</b></span><span class="hosting"><i></i>Processor hosting <b>Simulated</b></span></header>
-<main id="main"><div class="page-head"><h1>Upload PDFs</h1></div><p id="message" role="status"></p>
-<form id="drop" class="panel upload"><div class="file-symbol large" aria-hidden="true">↑</div><label>Choose or drop synthetic PDFs<input type="file" multiple required accept=".pdf,application/pdf"></label><p>Up to 10 MB per file. Each PDF has its own processing history.</p><button class="primary">Upload</button></form><ul id="results" aria-live="polite"></ul></main></div>
-</body></html>
+  <header class="nav nav--centre">
+    <div class="wrap nav__bar">
+      <a class="skip-link" href="#main">Skip to content</a>
+      <a class="nav__logo" href="/index.html"><span class="mark" data-mark="ring" aria-hidden="true"></span>DocuFlow</a>
+      <nav class="nav__links" aria-label="Main">
+        <div class="nav__item"><a class="nav__link" href="/index.html">Dashboard</a></div>
+        <div class="nav__item"><a class="nav__link" href="/upload.html" aria-current="page">Upload</a></div>
+        <div class="nav__item"><a class="nav__link" href="/documents.html">Documents</a></div>
+        <div class="nav__item"><a class="nav__link" href="/integrations.html">Integrations</a></div>
+      </nav>
+      <div class="nav__actions">
+        <button id="logout" class="nav__link nav-signout" type="button">Sign out</button>
+        <a class="btn btn--primary" href="/documents.html">See documents</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="subpage">
+    <div class="wrap">
+      <div class="subpage-head">
+        <div>
+          <h1>Upload PDFs</h1>
+          <p>Up to 10 MB per file. Each upload creates a dedicated object generation and processing history.</p>
+        </div>
+        <span class="hosting-pill"><i></i>Processor hosting <b>Simulated</b></span>
+      </div>
+
+      <p id="message" role="status"></p>
+
+      <form id="drop" class="upload-box">
+        <div class="file-symbol large" aria-hidden="true">↑</div>
+        <label>Choose or drop synthetic PDFs<input type="file" multiple required accept=".pdf,application/pdf"></label>
+        <p>Files enter the private bucket and trigger Eventarc processing automatically.</p>
+        <button class="btn btn--primary" type="submit">Upload</button>
+      </form>
+
+      <ul id="results" aria-live="polite"></ul>
+    </div>
+  </main>
+
+  <script type="module" src="/assets/system.js"></script>
+  <script type="module" src="/assets/motion/motion.js"></script>
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

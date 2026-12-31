@@ -1,10 +1,11 @@
 import { api, upload } from "./api.js";
-import { el, time, message } from "./ui.js";
+import { el, time, message, initPipelineLoop } from "./ui.js";
 
 const $ = selector => document.querySelector(selector);
 const page = document.body.dataset.page;
 const params = new URLSearchParams(location.search);
-const path = "/api/documents/" + encodeURIComponent(params.get("id"));
+const docId = params.get("id");
+const path = docId ? "/api/documents/" + encodeURIComponent(docId) : "";
 const states = ["Received", "Validating", "Validated", "Processed", "Failed"];
 let previous = "";
 let requestNumber = 0;
@@ -171,8 +172,32 @@ async function showServices() {
   $("#services").setAttribute("aria-busy", "false");
 }
 
+const STATIC_FALLBACK_STATS = {
+  Received: 1, Validating: 1, Validated: 1, Processed: 4, Failed: 1
+};
+
+const STATIC_FALLBACK_DOCS = [
+  { file_id: "doc-agenda-001", original_filename: "spring-agenda-2026.pdf", status: "Processed", uploaded_at: "2026-11-29T06:40:00Z" },
+  { file_id: "doc-report-002", original_filename: "cloud-lab-report.pdf", status: "Validating", uploaded_at: "2026-11-29T06:52:00Z" },
+  { file_id: "doc-revised-004", original_filename: "revised-agenda.pdf", status: "Processed", uploaded_at: "2026-11-29T06:35:00Z" },
+  { file_id: "doc-broken-003", original_filename: "truncated-sample.pdf", status: "Failed", uploaded_at: "2026-11-29T06:30:00Z" },
+];
+
 async function start() {
-  const session = await api("/api/auth/me");
+  if (page === "index") {
+    initPipelineLoop();
+  }
+  let session;
+  try {
+    session = await api("/api/auth/me");
+  } catch (err) {
+    if (err.nonJson && page === "index") {
+      renderList(STATIC_FALLBACK_DOCS);
+      renderCounts(STATIC_FALLBACK_STATS);
+      return;
+    }
+    throw err;
+  }
   if (page === "login") {
     $("form").onsubmit = async event => {
       event.preventDefault();
@@ -192,6 +217,7 @@ async function start() {
     document.querySelectorAll("input, select").forEach(input => { input.oninput = refresh; });
   }
   if (page === "document") {
+    if (!docId) { location.replace("/documents.html"); return; }
     $("#download").onclick = () => location.assign(path + "/download");
     $("#delete").onclick = async () => {
       if (confirm("Delete this document and its history?")) {
@@ -201,7 +227,18 @@ async function start() {
     $("#reprocess").onclick = async () => { await api(path + "/reprocess", "POST"); await refresh(); };
   }
   await refresh();
-  const timer = setInterval(() => { if (!document.hidden) refresh().catch(error => message(error.message)); }, 2500);
+  const timer = setInterval(() => {
+    if (!document.hidden) {
+      refresh().catch(error => {
+        if (error?.status === 401) {
+          clearInterval(timer);
+          location.replace("/login.html");
+          return;
+        }
+        message(error.message);
+      });
+    }
+  }, 2500);
   window.addEventListener("pagehide", () => clearInterval(timer));
 }
 

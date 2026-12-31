@@ -1,16 +1,29 @@
 :root {
-  --ink: #261b25;
-  --muted: #675b65;
-  --accent: #751b49;
-  --accent-deep: #541235;
-  --rose: #f6d9e4;
-  --blush: #fff4f7;
-  --paper: #fff;
-  --canvas: #faf8f8;
-  --border: #dfd6da;
-  --radius: 18px;
-  --sidebar: 216px;
-  --pad: clamp(20px, 4vw, 58px);
-  --font: "Segoe UI", system-ui, sans-serif;
-  --serif: Georgia, "Times New Roman", serif;
+  /* Light editorial paper-and-ink palette */
+  --canvas: #f6f8fb;
+  --paper: #ffffff;
+  --subtle: #f1f5f9;
+  --ink: #0f172a;
+  --muted: #475569;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+
+  /* DocuFlow Cobalt Accent */
+  --accent: #2563eb;
+  --accent-deep: #1d4ed8;
+  --accent-soft: #eff6ff;
+  --accent-tint: #dbeafe;
+
+  /* Shadows & Radii */
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 10px 30px -12px rgba(15, 23, 42, 0.1);
+  --shadow-lg: 0 20px 44px -16px rgba(37, 99, 235, 0.16);
+  --radius: 16px;
+  --radius-sm: 10px;
+  --sidebar: 232px;
+  --pad: clamp(18px, 3.5vw, 48px);
+
+  --font: "Segoe UI", system-ui, -apple-system, sans-serif;
+  --display: "Segoe UI", system-ui, -apple-system, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Consolas, monospace;
 }
