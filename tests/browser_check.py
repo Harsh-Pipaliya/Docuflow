@@ -15,7 +15,8 @@ with sync_playwright() as pw:
     page.get_by_label("Password").fill(Path(".env.demo-login").read_text().strip())
     page.get_by_role("button", name="Sign in").click()
     expect(page.get_by_role("heading", name="Dashboard")).to_be_visible()
-    page.get_by_role("link", name="Upload", exact=True).click()
+    page.get_by_role("navigation", name="Main").get_by_role("link", name="Upload", exact=True).click()
+    page.wait_for_function("document.querySelector('#drop')?.onsubmit != null")
     page.locator("input[type=file]").set_input_files("samples/generated/valid.pdf")
     page.get_by_role("button", name="Upload", exact=True).click()
     page.get_by_role("link", name="View document").click()
@@ -29,10 +30,11 @@ with sync_playwright() as pw:
     expect(page.locator("#services")).to_contain_text("Simulated")
     assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
     page.screenshot(path="evidence/after/browser-mobile.png", full_page=True)
+    page.set_viewport_size({"width": 1280, "height": 900})
     page.get_by_role("button", name="Sign out").click()
     expect(page.get_by_role("heading", name="Sign in")).to_be_visible()
     assert not errors, errors
     browser.close()
 print(
-    "Edge desktop sign-in/upload/detail/history/search and mobile integrations/sign-out passed."
+    "Edge desktop sign-in/upload/detail/history/search and mobile integrations and desktop sign-out passed."
 )

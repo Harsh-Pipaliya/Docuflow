@@ -117,7 +117,7 @@ async function refresh() {
   }
 }
 
-function enableUpload() {
+function enableUpload(ready) {
   const drop = $("#drop");
   async function run(files) {
     for (const file of Array.from(files)) {
@@ -144,7 +144,7 @@ function enableUpload() {
     event.preventDefault();
     const button = drop.querySelector("button");
     button.disabled = true;
-    try { await run(drop.querySelector("input").files); }
+    try { await ready; await run(drop.querySelector("input").files); }
     finally { button.disabled = false; }
   };
   drop.ondragover = event => { event.preventDefault(); drop.classList.add("dragover"); };
@@ -172,45 +172,28 @@ async function showServices() {
   $("#services").setAttribute("aria-busy", "false");
 }
 
-const STATIC_FALLBACK_STATS = {
-  Received: 1, Validating: 1, Validated: 1, Processed: 4, Failed: 1
-};
-
-const STATIC_FALLBACK_DOCS = [
-  { file_id: "doc-agenda-001", original_filename: "spring-agenda-2026.pdf", status: "Processed", uploaded_at: "2026-11-29T06:40:00Z" },
-  { file_id: "doc-report-002", original_filename: "cloud-lab-report.pdf", status: "Validating", uploaded_at: "2026-11-29T06:52:00Z" },
-  { file_id: "doc-revised-004", original_filename: "revised-agenda.pdf", status: "Processed", uploaded_at: "2026-11-29T06:35:00Z" },
-  { file_id: "doc-broken-003", original_filename: "truncated-sample.pdf", status: "Failed", uploaded_at: "2026-11-29T06:30:00Z" },
-];
-
 async function start() {
   if (page === "index") {
     initPipelineLoop();
   }
-  let session;
-  try {
-    session = await api("/api/auth/me");
-  } catch (err) {
-    if (err.nonJson && page === "index") {
-      renderList(STATIC_FALLBACK_DOCS);
-      renderCounts(STATIC_FALLBACK_STATS);
-      return;
-    }
-    throw err;
-  }
+  const ready = api("/api/auth/me");
   if (page === "login") {
     $("form").onsubmit = async event => {
       event.preventDefault();
       try {
+        await ready;
         await api("/api/auth/login", "POST", Object.fromEntries(new FormData(event.target)));
         location.assign("/");
       } catch (err) { message(err.message); }
     };
+    await ready;
     return;
   }
+  if (page === "upload") enableUpload(ready);
+  const session = await ready;
   if (!session.authenticated) { location.replace("/login.html"); return; }
   $("#logout").onclick = async () => { await api("/api/auth/logout", "POST"); location.replace("/login.html"); };
-  if (page === "upload") { enableUpload(); return; }
+  if (page === "upload") return;
   if (page === "integrations") { await showServices(); return; }
   if (page === "documents") {
     if (states.includes(params.get("status"))) $("#status").value = params.get("status");
